@@ -10,7 +10,7 @@ export async function GET(req: Request) {
   if (!session) return Response.json({ error: "Unauthorized" }, { status: 401 });
 
   const { searchParams } = new URL(req.url);
-  const year = parseInt(searchParams.get("year") ?? "2026");
+  const year = parseInt(searchParams.get("year") ?? String(new Date().getFullYear()));
   const month = parseInt(searchParams.get("month") ?? (new Date().getMonth() + 1).toString());
 
   const [capRows, breakdown, investmentRows] = await Promise.all([

@@ -1,12 +1,13 @@
 "use client";
 
+import { usePeriod, PeriodPicker } from "@/components/period-context";
 import { useEffect, useState, useCallback, useRef } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { formatCurrency, MONTHS, EXPENSE_CATEGORIES, CATEGORY_BUCKET, INVESTMENT_CATEGORY } from "@/lib/utils";
+import { formatCurrency, EXPENSE_CATEGORIES, CATEGORY_BUCKET, INVESTMENT_CATEGORY } from "@/lib/utils";
 import {
-  ChevronLeft, ChevronRight, Wallet, Pencil, Sparkles,
+  Wallet, Pencil, Sparkles,
   CheckCircle2, AlertTriangle, PiggyBank, Home as HomeIcon, Palette,
   ChevronDown, CreditCard,
 } from "lucide-react";
@@ -154,8 +155,7 @@ function CategoryRow({ category, cap, actual, items, expanded, onToggle, onSaveC
 }
 
 export default function OrcamentoPage() {
-  const [month, setMonth] = useState(new Date().getMonth() + 1);
-  const [year] = useState(2026);
+  const { month, year } = usePeriod();
 
   const [caps, setCaps] = useState<Record<string, number>>({});
   const [actual, setActual] = useState<Record<string, number>>({});
@@ -265,31 +265,7 @@ export default function OrcamentoPage() {
     <div className="p-4 md:p-6 space-y-4 md:space-y-6 max-w-3xl mx-auto">
       <div className="flex items-center justify-between">
         <h1 className="text-xl font-bold text-zinc-900">Orçamento</h1>
-        <div className="flex items-center gap-1">
-          <button
-            onClick={() => { if (month > 1) { setMonth(month - 1); setExpandedCategory(null); } }}
-            disabled={month === 1}
-            className="p-1.5 rounded-lg hover:bg-zinc-100 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
-          >
-            <ChevronLeft className="h-4 w-4 text-zinc-600" />
-          </button>
-          <select
-            value={month}
-            onChange={(e) => { setMonth(parseInt(e.target.value)); setExpandedCategory(null); }}
-            className="text-sm border border-zinc-200 rounded-lg px-3 py-1.5 bg-white text-zinc-900"
-          >
-            {MONTHS.map((m, i) => (
-              <option key={i} value={i + 1}>{m} {year}</option>
-            ))}
-          </select>
-          <button
-            onClick={() => { if (month < 12) { setMonth(month + 1); setExpandedCategory(null); } }}
-            disabled={month === 12}
-            className="p-1.5 rounded-lg hover:bg-zinc-100 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
-          >
-            <ChevronRight className="h-4 w-4 text-zinc-600" />
-          </button>
-        </div>
+        <PeriodPicker onChange={() => setExpandedCategory(null)} />
       </div>
 
       {loading ? (

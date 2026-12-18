@@ -9,7 +9,7 @@ export async function GET(req: Request) {
   }
 
   const month = parseInt(searchParams.get("month") ?? "6");
-  const year = parseInt(searchParams.get("year") ?? "2026");
+  const year = parseInt(searchParams.get("year") ?? String(new Date().getFullYear()));
 
   const [entries, rules] = await Promise.all([
     db.select().from(expenseEntries).where(and(eq(expenseEntries.month, month), eq(expenseEntries.year, year))),

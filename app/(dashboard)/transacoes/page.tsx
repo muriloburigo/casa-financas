@@ -1,5 +1,6 @@
 "use client";
 
+import { usePeriod, PeriodPicker } from "@/components/period-context";
 import { useEffect, useState, useCallback, useRef } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -9,7 +10,7 @@ import { formatCurrency, MONTHS } from "@/lib/utils";
 import {
   CheckCircle2, Clock, Trash2, Pencil, Plus, X,
   RepeatIcon, ChevronDown, ChevronRight, CreditCard,
-  ChevronLeft, Gift,
+  Gift,
 } from "lucide-react";
 
 interface Entry {
@@ -142,8 +143,7 @@ function CCDetail({ entryId }: { entryId: string }) {
 export default function TransacoesPage() {
   const [expenses, setExpenses] = useState<Entry[]>([]);
   const [incomes, setIncomes] = useState<Entry[]>([]);
-  const [month, setMonth] = useState(new Date().getMonth() + 1);
-  const [year] = useState(2026);
+  const { month, year } = usePeriod();
   const [tab, setTab] = useState<Tab>("expenses");
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [adding, setAdding] = useState(false);
@@ -236,31 +236,7 @@ export default function TransacoesPage() {
     <div className="p-4 md:p-6 space-y-4 md:space-y-6 max-w-3xl mx-auto">
       <div className="flex items-center justify-between">
         <h1 className="text-xl font-bold text-zinc-900">Transações</h1>
-        <div className="flex items-center gap-1">
-          <button
-            onClick={() => { if (month > 1) { setMonth(month - 1); setExpandedId(null); } }}
-            disabled={month === 1}
-            className="p-1.5 rounded-lg hover:bg-zinc-100 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
-          >
-            <ChevronLeft className="h-4 w-4 text-zinc-600" />
-          </button>
-          <select
-            value={month}
-            onChange={(e) => { setMonth(parseInt(e.target.value)); setExpandedId(null); }}
-            className="text-sm border border-zinc-200 rounded-lg px-3 py-1.5 bg-white text-zinc-900"
-          >
-            {MONTHS.map((m, i) => (
-              <option key={i} value={i + 1}>{m} {year}</option>
-            ))}
-          </select>
-          <button
-            onClick={() => { if (month < 12) { setMonth(month + 1); setExpandedId(null); } }}
-            disabled={month === 12}
-            className="p-1.5 rounded-lg hover:bg-zinc-100 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
-          >
-            <ChevronRight className="h-4 w-4 text-zinc-600" />
-          </button>
-        </div>
+        <PeriodPicker onChange={() => setExpandedId(null)} />
       </div>
 
       <div className="flex gap-2">

@@ -1,5 +1,6 @@
 "use client";
 
+import { usePeriod, YearSelect } from "@/components/period-context";
 import { useEffect, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -72,7 +73,7 @@ export default function InsightsPage() {
   const [data, setData] = useState<InsightsData | null>(null);
   const [loading, setLoading] = useState(false);
   const [generating, setGenerating] = useState(false);
-  const [year] = useState(2026);
+  const { year } = usePeriod();
 
   // Carrega do cache — sem gerar
   async function loadCache() {
@@ -98,7 +99,8 @@ export default function InsightsPage() {
     }
   }
 
-  useEffect(() => { loadCache(); }, []);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useEffect(() => { loadCache(); }, [year]);
 
   const savingsRate = data?.meta
     ? (((data.meta.totalIncome - data.meta.totalExpenses) / data.meta.totalIncome) * 100).toFixed(1)
@@ -108,7 +110,7 @@ export default function InsightsPage() {
     <div className="p-4 md:p-6 space-y-4 md:space-y-6 max-w-4xl mx-auto">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-xl font-bold text-zinc-900">Insights {year}</h1>
+          <h1 className="text-xl font-bold text-zinc-900 flex items-center gap-2">Insights <YearSelect /></h1>
           {data?.generatedAt ? (
             <p className="text-xs text-zinc-400 mt-0.5">
               Gerado por {data.generatedBy} em {new Date(data.generatedAt).toLocaleDateString("pt-BR", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" })}

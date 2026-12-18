@@ -1,5 +1,6 @@
 "use client";
 
+import { usePeriod, PeriodPicker } from "@/components/period-context";
 import { useEffect, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { formatCurrency, MONTHS } from "@/lib/utils";
@@ -16,8 +17,7 @@ interface InvestmentEntry {
 
 export default function InvestimentosPage() {
   const [investments, setInvestments] = useState<InvestmentEntry[]>([]);
-  const [month, setMonth] = useState(new Date().getMonth() + 1);
-  const [year] = useState(2026);
+  const { month, year } = usePeriod();
 
   useEffect(() => {
     fetch(`/api/investimentos?month=${month}&year=${year}`)
@@ -31,15 +31,7 @@ export default function InvestimentosPage() {
     <div className="p-4 md:p-6 space-y-4 md:space-y-6 max-w-3xl mx-auto">
       <div className="flex items-center justify-between">
         <h1 className="text-xl font-bold text-zinc-900">Investimentos</h1>
-        <select
-          value={month}
-          onChange={(e) => setMonth(parseInt(e.target.value))}
-          className="text-sm border border-zinc-200 rounded-lg px-3 py-1.5 bg-white text-zinc-700"
-        >
-          {MONTHS.map((m, i) => (
-            <option key={i} value={i + 1}>{m} {year}</option>
-          ))}
-        </select>
+        <PeriodPicker arrows={false} />
       </div>
 
       <Card>

@@ -1,5 +1,6 @@
 "use client";
 
+import { usePeriod, YearSelect } from "@/components/period-context";
 import { useState, useRef, useEffect, useCallback } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -226,8 +227,7 @@ function ConsolidatedRow({ month, year }: { month: number; year: number }) {
 export default function FaturasPage() {
   const fileRef = useRef<HTMLInputElement>(null);
   const [cardName, setCardName] = useState("");
-  const [month, setMonth] = useState(new Date().getMonth() + 1);
-  const [year] = useState(2026);
+  const { month, setMonth, year } = usePeriod();
 
   const [step, setStep] = useState<Step>("form");
   const [extracted, setExtracted] = useState<ExtractedFile | null>(null);
@@ -429,15 +429,18 @@ export default function FaturasPage() {
                 </div>
                 <div>
                   <label className="text-sm font-medium text-zinc-700 mb-1 block">Mês</label>
-                  <select
-                    value={month}
-                    onChange={(e) => setMonth(parseInt(e.target.value))}
-                    className="w-full text-sm border border-zinc-200 rounded-lg px-3 py-2 bg-white text-zinc-700"
-                  >
-                    {MONTHS.map((m, i) => (
-                      <option key={i} value={i + 1}>{m}</option>
-                    ))}
-                  </select>
+                  <div className="flex gap-2">
+                    <select
+                      value={month}
+                      onChange={(e) => setMonth(parseInt(e.target.value))}
+                      className="flex-1 text-sm border border-zinc-200 rounded-lg px-3 py-2 bg-white text-zinc-700"
+                    >
+                      {MONTHS.map((m, i) => (
+                        <option key={i} value={i + 1}>{m}</option>
+                      ))}
+                    </select>
+                    <YearSelect className="text-sm border border-zinc-200 rounded-lg px-3 py-2 bg-white text-zinc-700" />
+                  </div>
                 </div>
                 <div>
                   <label className="text-sm font-medium text-zinc-700 mb-1 block">Arquivo (PDF ou CSV)</label>

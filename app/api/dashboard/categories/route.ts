@@ -7,7 +7,7 @@ export async function GET(req: Request) {
 
   const { searchParams } = new URL(req.url);
   const month = parseInt(searchParams.get("month") ?? "0");
-  const year = parseInt(searchParams.get("year") ?? "2026");
+  const year = parseInt(searchParams.get("year") ?? String(new Date().getFullYear()));
 
   const breakdown = await getCategoryBreakdown(month, year);
 
